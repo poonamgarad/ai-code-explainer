@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Code Explainer</title>
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css">
+</head>
+<body>
+
+<h2>AI-Powered Code Explainer</h2>
+
+<textarea id="codeInput" rows="10" cols="80"
+placeholder="Ask anything here..."></textarea>
+
+<br><br>
+
+<button onclick="explainCode()">Explain Code</button>
+
+<h3>Explanation:</h3>
+<div id="output"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+<script>
+async function explainCode() {
+    const code = document.getElementById("codeInput").value;
+
+    const response = await fetch("api.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ code: code })
+    });
+
+    const data = await response.json();
+
+    
+const outputDiv = document.getElementById("output");
+
+const newBlock = document.createElement("div");
+newBlock.style.border = "1px solid #ccc";
+newBlock.style.padding = "10px";
+newBlock.style.marginTop = "10px";
+
+newBlock.innerText = data.explanation;
+
+outputDiv.appendChild(newBlock);
+
+}
+</script>
+
+</body>
+</html>
